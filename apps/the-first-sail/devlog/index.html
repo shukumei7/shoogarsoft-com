@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="How one person and a crew of AI agents built The First Sail for the 2026 Epic AI MegaJam: timeline, tools, failures and numbers.">
+<title>The First Sail Dev Log</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: one reading column like a ship's log, figures bleed slightly wider, tables scroll in place. */
+:root {
+  --bg: #f3f1ec; --fg: #1d2228; --muted: #5b6470; --rule: #d5d0c6; --accent: #1f6f78; --brass: #9a6b22; --panel: #e8e4db;
+  --display: "Cinzel Decorative", Georgia, serif; --body: "Alegreya", Georgia, "Times New Roman", serif; --mono: "JetBrains Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11171c; --fg: #e5e1d8; --muted: #9aa3ad; --rule: #2b343c; --accent: #5fb6be; --brass: #d4a75a; --panel: #1a2229; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11171c; --fg: #e5e1d8; --muted: #9aa3ad; --rule: #2b343c; --accent: #5fb6be; --brass: #d4a75a; --panel: #1a2229; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 19px; line-height: 1.6; }
+.wrap { max-width: 44rem; margin: 0 auto; padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { border-bottom: 2px solid var(--brass); padding-bottom: 1.25rem; margin-bottom: 1.5rem; }
+.eyebrow { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: clamp(1.6rem, 4.5vw, 2.4rem); line-height: 1.2; margin: 0.4rem 0 0; text-wrap: balance; color: var(--fg); }
+h2 { font-family: var(--display); font-size: 1.35rem; margin: 2.4rem 0 0.6rem; color: var(--accent); text-wrap: balance; }
+h3, h4 { font-size: 1.1rem; margin: 1.6rem 0 0.4rem; text-wrap: balance; }
+p, li { max-width: 65ch; }
+a { color: var(--accent); }
+code { font-family: var(--mono); font-size: 0.82em; background: var(--panel); padding: 0.05em 0.3em; border-radius: 3px; overflow-wrap: anywhere; }
+ul { padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+figure { margin: 1.8rem 0; }
+figure img { width: 100%; max-width: 100%; height: auto; display: block; border: 1px solid var(--rule); border-radius: 4px; }
+figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.45rem; }
+.tw { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; font-size: 0.92rem; min-width: 22rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 0.4rem 0.7rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.85rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="eyebrow">Dev log · 2026 Epic AI MegaJam · Glass Box</div>
+<h1>How we built The First Sail with a crew of AI agents, in the jam&#x27;s last three days (Glass Box dev log)</h1>
+</header>
+<main>
+<p>This is our dev log for the Glass Box modifier: how our team made <em>The First Sail</em> for the 2026 Epic AI MegaJam, including the parts that failed. Every claim below comes from our dated log (<code>devlog.md</code> in the project repo), our git history or a file in the repo. Where we could not confirm something, we say so.</p>
+<h2>1. What we made</h2>
+<p><em>The First Sail</em> is a short sailing game for the theme <strong>Director's Cut</strong>. You take the wheel of a sloop, set the sails, steer by the wind, and direct four sailors (Bram, Wren, Pike and Dottie) who work, rest and tire as a storm builds. You are the director of the crew, and the voyage you sail is the cut. It is a packaged Windows build made with Unreal Engine 5.8 and C++.</p>
+<figure><img src="img/page_cover_gemini_1260x1000.jpg" alt="the cover. This is Gemini key art, AI-generated, not an in-engine render" loading="lazy"><figcaption>the cover. This is Gemini key art, AI-generated, not an in-engine render</figcaption></figure>
+<h2>2. How the team worked</h2>
+<p>The team was the owner plus Claude agents, all driven through Claude Code.</p>
+<ul>
+<li><strong>The owner</strong> was director and decision maker. The owner chose the slice, cut scope, moved us from UEFN to Unreal, and made the playtest calls ("the dance avatars read as ghosts", "no clouds in the sky", "the crew pillar is invisible in normal play"). The owner also clicked the editor prompts agents cannot click.</li>
+<li><strong>A lead Claude session</strong> acted as producer: it wrote briefs, held the plan, gave lanes to agents and checked their evidence. Its engine-lane work ran on Claude Sonnet 5.5, the only model version our log names.</li>
+<li><strong>Specialist agents</strong> worked in parallel lanes. Our log records coders, a game designer, an independent art critic, a planner, a writer for in-game text, 3D and Blender artists, a playtest-bot author and a documenter. Debuggers, reviewers and an auditor checked conclusions before fixes went in.</li>
+</ul>
+<p>Rules that kept it honest:</p>
+<ul>
+<li><strong>One engine lane at a time.</strong> Only one agent at a time could use the editor, builds, cooks and game runs. A second agent calling the editor while another call was in flight got "already in flight", so we made it a hard rule. Everyone else worked on files.</li>
+<li><strong>Rules first, in an engine-free simulation.</strong> The sailing, crew and wave rules live in a C++ sim (<code>sim/</code>) that runs a whole voyage in under a second. The game calls the same code.</li>
+<li><strong>Independent generators and checkers.</strong> Five log checkers (<code>tools/check/</code>) were written from the design doc, not from the code, and a fault-detection matrix proves they catch 27 kinds of fault on synthetic voyages (commit message, "proven to catch 27 kinds of fault").</li>
+<li><strong>A golden hash file.</strong> <code>sim/golden/level1.sha256</code> pins 12 scripted runs by hash. A changed hash means the voyage changed, so the file's rule reads: fix the code, never this file. Every re-baseline carries a dated header with the owner decision that justified it.</li>
+<li><strong>Tests trace to the spec; bugs get a failing test first.</strong> When a checker failed we fixed the game, not the checker (for example, the winning tick wrote no crew row, so we changed the code, Nov 14).</li>
+<li><strong>Mark what nobody saw.</strong> Our log tags claims VERIFIED, PARTLY or UNVERIFIED, and says plainly when no person has seen a feature in the engine.</li>
+</ul>
+<figure><img src="img/p1nc_eval_start20_sheet.jpg" alt="the title scene, then the first seconds on deck with the tutorial hints (P1n-c build)" loading="lazy"><figcaption>the title scene, then the first seconds on deck with the tutorial hints (P1n-c build)</figcaption></figure>
+<h2>3. Timeline</h2>
+<p>Dates are from the log and git. The machine clock was UTC-6; the log mixes UTC, ET and local time, so we give ET only where the log does.</p>
+<p><strong>Nov 12.</strong> The jam opened. We read the theme and rules; the repo has no commit that day.</p>
+<p><strong>Nov 13 (UEFN).</strong> We picked the slice, read the Official Rules and wrote a summary. Agents read the UEFN Verse digests first, because the digest is the compiler's own list of what exists. The first commit in the repo is Nov 13, about 21:09 on the machine clock.</p>
+<p><strong>Nov 13 to 14 (UEFN, the carry tests).</strong> Could a moving ship carry a player? We tested each route in a live match:</p>
+<ul>
+<li>The stock boat has no speed option, so wind cannot drive it.</li>
+<li>A Scene Graph hull moved, but the player fell through it.</li>
+<li>A creative prop platform carried the player with no drift.</li>
+<li>Our own Blender hull wrapped in a <code>BuildingProp</code> Blueprint also carried the player. The idea came from Gemini; we tested it before using it.</li>
+</ul>
+<p>We then built a command channel (about 28 seconds from send to effect), a sailing model, crew rules, a standing helm, waves, and checkers for each. The editor froze several times; one cause was a Verse loop of ours that never yielded.</p>
+<p><strong>Nov 14, about 7:30 PM ET: the pivot to Unreal Engine 5.8.</strong> The reasons, from the log: we tested 12 stock animations and validation rejected all 12; the dance-emote avatars offered ten dances and no haul, crouch or sleep; non-player characters did not ride a moving prop without a teleport every tick; the crew read as ghosts. Gemini also said (unverified) that hiding the sea inside a hollow hull is impossible in UEFN. The lead session's own rule was to stay in UEFN unless a must-have had no answer. The owner moved anyway, because UEFN had become too restrictive. We dropped the UEFN work and archived it.</p>
+<p><strong>Nov 14 night (Unreal).</strong> The editor's MCP server gave us 25 toolsets and 325 tools, and a ship imported with 89 collision hulls. The first C++ build needed an owner step. Then the proof: the engine's 586 simulation rows were byte-identical to the engine-free harness. A walker stayed on the pitching deck at full storm tilt with no falls. The first Windows package (P0) took 7.1 minutes and made a 404.6 MB zip.</p>
+<p><strong>Nov 15.</strong> Package after package: wave sea, rain, sails that furl and billow, a title scene, music, a pause menu, a tutorial, voyage levels, gamepad support, a HUD redesign, a loss rule rewrite, a lighthouse beacon, a look pass and clouds.</p>
+<p><strong>Nov 15, late changes.</strong> Resting sailors now stay at their posts and eat, stand easy or chat, instead of snapping to a bunk and lying down in a loop: the owner's playtest caught the pop, and nobody walks below deck anyway. You can start the game with Enter or the Menu button, and a stray key on the title no longer skips it. You can order the crew (keys 1 to 4, the d-pad) and trim the sail (R and F, the bumpers) from anywhere on deck, like shouting it, and each shout now has a made-up voice and a reply. The mouse and right stick look around at the wheel, the wheel spins with the rudder, and a look pass and a cloud dome were added. The look pass is off by default, and the clouds, the lighthouse light and the wheel spin had not been seen in the engine when we wrote this. None of these had been seen in a packaged build when we wrote this.</p>
+<p>Work kept landing until the final package on the evening of Nov 15.</p>
+<h2>4. AI tools, by name</h2>
+<ul>
+<li><strong>Claude (Anthropic), through Claude Code:</strong> design docs, the C++ game and sim, tests, checkers, build and packaging scripts, in-game and page text, and this post.</li>
+<li><strong>Gemini (Google):</strong> research answers (some wrong, all tested before use), the cover art and title logo, and three texture source images for the hull, deck and sail. Our own screenshots were attached as references for the cover.</li>
+<li><strong>Meshy (Pro plan):</strong> the four sailors, the captain and the props (concept images through Meshy's Nano Banana Pro image tool, then image-to-3D, remesh, texture, rig), plus a library of animation clips.</li>
+<li><strong>ElevenLabs Music v2.5:</strong> two folk tracks, looped with an ffmpeg script.</li>
+<li><strong>Blender, run headless:</strong> the hero ship, ship dressing and nine custom looping crew clips (haul, coil, stir, hammer, scrub, write, eat, lean, chat), posed by script.</li>
+<li><strong>Python scripts (numpy, PIL) and ffmpeg:</strong> the synthesised sound effects, the HUD icons, the script-made textures, and the tools that cut the video from a bot run. We did not use recordings.</li>
+<li><strong>Unreal Engine 5.8</strong> with its editor MCP server and editor Python. <strong>UEFN</strong> for the first two days (not in the entry).</li>
+<li><strong>Made-up crew voices (shipped):</strong> <code>tools/audio/voice_synth.py</code> and <code>make_crew_voices.py</code> make 20 clips offline, a numpy formant synth plus ffmpeg: the captain's shouts, each sailor's reply, a haul chant and a "done" call. No real words, no recordings, no voice service (<code>assets/audio/voice/</code>, <code>MERGE_SHOUT_VOICE.md</code>). We measured the clips but have not heard them in the engine as we write this.</li>
+</ul>
+<h2>5. What worked, and what did not</h2>
+<ul>
+<li><strong>Checks that cannot agree by accident worked.</strong> The first independent wave checker disagreed with the reference on all 12 rows, because our design doc had never fixed its conventions. We wrote them down, and the checkers then agreed with 0 mismatches. A crew checker caught a rounding bug in the C++ port: a fatigue that should be exactly 85 read 84.99999999999999, so a sailor slept one tick late.</li>
+<li><strong>Nov 14, UEFN freeze.</strong> A Verse loop with no <code>Sleep</code> hit the computation limit and opened a blocking dialog. Reading the editor log shows the cause at once. Waiting on the editor port does not.</li>
+<li><strong>Nov 15, the firewall prompt.</strong> The first run of the package showed a Windows Firewall prompt, because it listens on TCP 1985 (the engine's trace control server). We turned off 33 plugins, but the port stayed open. A Shipping build would remove it and also the logs our checks read, so we kept the Development build.</li>
+<li><strong>Nov 15, the crew was invisible in every package.</strong> The Meshy clips carry the hips track in metres at scale 0.01 while every other bone is in centimetres, so any playing clip shrank a sailor to a hundredth. The bind pose looked fine, which hid it. We fixed 55 clips with a script.</li>
+<li><strong>Nov 15, the wave sea.</strong> Across several package rounds we judged it "dark and featureless". The grid was wound backwards for the engine and drew only from below. Every earlier verdict had judged the ground, not the water.</li>
+<li><strong>Nov 15, brace.</strong> We built brace as a player order. The owner's one line, that crew brace themselves, rewrote the rules first and re-baselined the golden hashes. We expected level 1 to stay byte-identical. It did not: hits fire in 9 of the 12 golden runs. Our file header counts six re-baselines on Nov 15 in total.</li>
+<li><strong>Nov 15, hits never fired.</strong> In a normal storm the tilt peaked at 6.28 degrees against a 7-degree threshold, so brace and the crew pressure were never seen. The owner called it. We lowered the threshold to 4.5 degrees using a ladder of harness runs.</li>
+<li><strong>Nov 15, the wheel could be taken once.</strong> A 0.3 s lock only counted while you stood at the wheel. The unit test passed, because it advanced the lock with the wheel's own call. The playtest bot found it by pressing "take wheel" 20 times with no effect. We wrote a failing test first, then fixed it.</li>
+<li><strong>Rules we removed.</strong> The time-out and overshoot losses went (D46, Nov 15), so the only loss is a crew that has all collapsed, and a fatigue floor stops a drifting ship lasting forever. We added a circle the ship cannot enter around the island.</li>
+<li><strong>Agents stepped on each other.</strong> One lane's commit swept another lane's lines in through the shared index, so those commits cannot be built one by one. An accidental <code>git stash</code> ran for about a second with other lanes' work uncommitted (popped; nothing lost as far as we can see). A stale-object build crashed the bot. We changed the process: build from a copy that takes only changed files (<code>sync_copy.ps1</code>, with a committed-only mode), keep MERGE notes that list each lane's edits, and never type <code>git stash</code> here.</li>
+<li><strong>A hull with no UVs.</strong> The hero hull has no UV channels, so the interior rendered near-black. We moved the ship to triplanar object-space materials.</li>
+<li><strong>Green tests are not a playtest.</strong> Smoke tests passed while the captain was in a T-pose, walked sideways, the storm was too dark and the voyage ran too fast. The owner found these. Nobody has watched some staged features run in the engine, and the log says so.</li>
+</ul>
+<figure><img src="img/p1nd_eval_fades_sheet.jpg" alt="the restart fade to black and back (frames 01 to 03 are black on purpose)" loading="lazy"><figcaption>the restart fade to black and back (frames 01 to 03 are black on purpose)</figcaption></figure>
+<h2>6. The numbers</h2>
+<div class="tw"><table><thead><tr><th>What</th><th>Value</th></tr></thead><tbody>
+<tr><td>Commits</td><td>284 (at 4:35 PM ET on Nov 15; the count grows as we commit)</td></tr>
+<tr><td>Commits per day, Nov 13 / 14 / 15</td><td>14 / 136 / 134 (machine clock, UTC-6)</td></tr>
+<tr><td>Game source files (<code>ue/Storms_new</code>)</td><td>319 files, about 25,600 lines</td></tr>
+<tr><td>Sim and tool files</td><td><code>sim/</code>: 78 files, about 6,100 lines; <code>tools/</code>: 283 files, about 25,200 lines</td></tr>
+<tr><td>Sim unit tests</td><td>180 cases on the R3 profile, 178 on V5 (last recorded: the island-block change)</td></tr>
+<tr><td>Golden runs</td><td>12, re-baselined six times, each with a cited owner decision</td></tr>
+<tr><td>Log checkers</td><td>5, plus a fault matrix that catches 27 kinds of fault</td></tr>
+<tr><td>First package</td><td>7.1 minutes, 404.6 MB zip</td></tr>
+<tr><td>Frame rate</td><td>mean 101.3 fps, min 51.6 over a 226 s default run at 1080p on an RTX 3070 (build P1m)</td></tr>
+</tbody></table></div>
+<figure><img src="img/all_04_storma.jpg" alt="rain, the crew chips and the lighthouse flare, in a calm-wind run" loading="lazy"><figcaption>rain, the crew chips and the lighthouse flare, in a calm-wind run</figcaption></figure>
+<h2>7. Sourced and original</h2>
+<ul>
+<li><strong>Epic content:</strong> none that we know of: our logs show no stock mannequin, Starter Content or Fab item in the package.</li>
+<li><strong>Fonts:</strong> Cinzel Decorative and Alegreya, SIL Open Font License 1.1, from the Google Fonts repository, plus a lining-figure variant we derived from Alegreya.</li>
+<li><strong>AI-generated, not sourced:</strong> Meshy characters, props and clips; Gemini cover, logo and texture sources; ElevenLabs music.</li>
+<li><strong>Script-made, ours:</strong> the ship hull, dressing, props and bunks (Blender scripts), sounds, the crew voices (numpy and ffmpeg), HUD icons, textures, the cloud texture and nine crew clips.</li>
+<li><strong>Before the jam:</strong> we had a Three.js sailing prototype and design notes. We carried over ideas, rules and numbers. No code or art from it is in the game. Agent settings, prompts and scripts also predate Nov 12; they are tooling.</li>
+</ul>
+<figure><img src="img/p1nc_eval_win_sheet.jpg" alt="the win card (grade A) and the pause panel" loading="lazy"><figcaption>the win card (grade A) and the pause panel</figcaption></figure>
+<h2>8. What we would do next</h2>
+<ul>
+<li>Put a person in front of the game earlier. Most of our expensive mistakes were things a player saw in seconds.</li>
+<li>Run the playtest bot earlier. It found the wheel bug and the missing hits that our scripted tests had not.</li>
+<li>Test with a real gamepad. Ours was verified only by injected input.</li>
+<li>Import the finished ship texture set (it is made and tested, but not yet imported into the engine) and settle the hull size, which is still an owner decision with no built result.</li>
+<li>Keep each lane's work out of the shared index until it is ready to merge, so commits stop colliding.</li>
+</ul>
+<figure><img src="img/p1nc_eval_loss2_sheet.jpg" alt="the loss card, &quot;The crew is spent&quot;" loading="lazy"><figcaption>the loss card, "The crew is spent"</figcaption></figure>
+<figure><img src="img/howto_1920x1080_shot00.jpg" alt="the How to play page (this build predates moving the sail keys to R and F)" loading="lazy"><figcaption>the How to play page (this build predates moving the sail keys to R and F)</figcaption></figure>
+<figure><img src="img/page_title_logo_keyed.jpg" alt="the title logo, Gemini-generated and keyed by script" loading="lazy"><figcaption>the title logo, Gemini-generated and keyed by script</figcaption></figure>
+</main>
+<footer><a href="/">Shoogar Soft</a> · The First Sail, made in Unreal Engine 5.8 for the 2026 Epic AI MegaJam (theme: Director's Cut), Nov 12 to 15, 2026.</footer>
+</div>
+</body>
+</html>
