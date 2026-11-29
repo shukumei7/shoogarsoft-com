@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sample bug diagnosis | Shoogar Soft</title>
+  <meta name="description" content="A sample bug diagnosis for a made-up business: double bookings and missing confirmation emails.">
+  <link rel="canonical" href="https://shoogarsoft.com/services/samples/node-diagnosis">
+  <link rel="icon" type="image/png" href="/assets/shoogar-logo.png">
+  <link rel="stylesheet" href="/assets/style.css?v=2">
+  <link rel="stylesheet" href="/assets/services.css?v=1">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sample bug diagnosis | Shoogar Soft">
+  <meta property="og:description" content="A sample bug diagnosis for a made-up business: double bookings and missing confirmation emails.">
+  <meta property="og:url" content="https://shoogarsoft.com/services/samples/node-diagnosis">
+  <meta property="og:image" content="https://shoogarsoft.com/assets/shoogar-logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Sample bug diagnosis | Shoogar Soft">
+  <meta name="twitter:description" content="A sample bug diagnosis for a made-up business: double bookings and missing confirmation emails.">
+  <meta name="twitter:image" content="https://shoogarsoft.com/assets/shoogar-logo.png">
+
+  <script defer data-domain="shoogarsoft.com" src="https://plausible.shoogarsoft.com/js/script.outbound-links.js"></script>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="/">
+    <img src="/assets/shoogar-logo.png" alt="Shoogar Soft logo">
+    Shoogar Soft
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="/services/">Services</a></li>
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/#about">About</a></li>
+  </ul>
+  <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main>
+  <section class="svc sample">
+    <p class="sample-note">This is a sample for a made-up business. <a href="/services/nodejs-fixes/">← Back to Node.js fixes</a></p>
+    <h1>Sample report for a made-up business</h1>
+    <p><strong>Business:</strong> Wagtail Grooming (made up), online booking for 2 grooming salons.<br>
+    <strong>Problem reported:</strong> "Some customers get booked twice for one appointment, and sometimes the confirmation email never arrives."</p>
+
+    <h2>What I found</h2>
+    <p>The two problems have the same cause.</p>
+    <p>When a customer pays, Stripe tells your app about it by calling a webhook. Your app's webhook does three things before it answers Stripe: it saves the booking, sends the confirmation email, and updates the calendar. When your email provider is slow, sending the email can take a long time.</p>
+    <p>Stripe only waits a short time for an answer. When it doesn't get one, it assumes the message was lost and sends it again. Your app then treats the second message as a new booking. That is where the double bookings come from: one payment, two appointments, and a salon that's double-booked.</p>
+    <p>The missing emails happen when the email provider times out. The error is caught and quietly dropped, so nobody sees it.</p>
+
+    <h2>How I confirmed it</h2>
+    <p>Your logs show the same Stripe event arriving twice every time a double booking happened. I repeated it on a copy of the app by slowing down the email step.</p>
+
+    <h2>The fix plan</h2>
+    <ol>
+      <li>Answer Stripe straight away, then do the slow work afterwards.</li>
+      <li>Record each Stripe event ID, and ignore any event the app has already handled.</li>
+      <li>Send emails through a queue that retries, and log failures so you can see them.</li>
+      <li>Add a test that sends the same event twice and checks only one booking is made.</li>
+      <li>Find and remove the existing double bookings. I counted 7 in your logs.</li>
+    </ol>
+
+    <h2>What it won't change</h2>
+    <p>How customers book and pay looks exactly the same to them.</p>
+
+    <h2>Fixed price for the fix</h2>
+    <p>$380, including the clean-up in step 5. Your $149 comes off, so you'd pay $231.</p>
+
+    <h2>Time to fix</h2>
+    <p>2 business days after you say go ahead.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© <span id="copy-year"></span> Shoogar Soft Inc.</span>
+    <div class="footer-links">
+      <a href="mailto:corporate@shoogarsoft.com">corporate@shoogarsoft.com</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/services/terms/">Service terms</a>
+    </div>
+  </div>
+</footer>
+
+<script>document.getElementById('copy-year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

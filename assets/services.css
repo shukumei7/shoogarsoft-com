@@ -27,9 +27,6 @@
 
 /* ---------- Who is behind this (trust strip) ---------- */
 .trust {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
   font-family: system-ui, sans-serif;
   font-size: 0.9rem;
   color: var(--text-secondary);
@@ -52,7 +49,6 @@
   padding: 14px 16px;
 }
 
-.proof strong { display: block; margin-bottom: 2px; }
 
 /* ---------- Package cards ---------- */
 .pkg-grid {
@@ -229,3 +225,16 @@
   font-size: 0.9rem;
   margin-bottom: 20px;
 }
+
+/* ---------- Headline and lead line ---------- */
+.svc h1 {
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.svc-lead { font-size: 1.15rem; }
+
+.svc .sample h2 { margin-top: 24px; }
+.svc .sample ol,
+.svc .sample ul { padding-left: 22px; margin-bottom: 12px; }
