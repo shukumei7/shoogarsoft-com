@@ -1,6 +1,6 @@
 # Services pages: copy (approved by Allan 2026-11-29)
 
-Draft of Nov 29, 2026, by `speaker` (editorial plus plain-warm-writing). **Not approved.** Allan approves every word before any of it goes into a page. Open questions for Allan are at the end of the speaker report, not in this file.
+Draft of Nov 29, 2026, by `speaker` (editorial plus plain-warm-writing). Approved by Allan on Nov 29, 2026. Open questions for Allan are at the end of the speaker report, not in this file.
 
 Rules this copy follows: prices in USD, tax not included; no phone number, no call or booking link; one person speaking ("I"), never "we"; every proof line comes from `code/jobhunter/docs/freelance/profiles.md` sections 2-4.
 
