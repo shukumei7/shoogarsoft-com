@@ -1,0 +1,231 @@
+/* ============================================================
+   SERVICES PAGES (/services/)
+   Loaded after style.css. Uses only the :root tokens defined there
+   (DESIGN.md): no new colours or radii.
+   ============================================================ */
+
+/* A class that sets display would otherwise beat the hidden attribute,
+   and a hidden Pay button must never show without a link (links.js). */
+[hidden] { display: none !important; }
+
+/* ---------- Page sections ---------- */
+.svc {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.svc h2 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+
+.svc p { margin-bottom: 12px; }
+
+.svc a { color: var(--accent); }
+
+/* ---------- Who is behind this (trust strip) ---------- */
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-family: system-ui, sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.trust a { color: var(--accent); }
+
+/* ---------- Proof list ---------- */
+.proof {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.proof li {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.proof strong { display: block; margin-bottom: 2px; }
+
+/* ---------- Package cards ---------- */
+.pkg-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .pkg-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.pkg {
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.pkg h3 { font-size: 1.15rem; margin-bottom: 4px; }
+
+.pkg-price {
+  font-family: system-ui, sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.pkg-price small {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.pkg ul { padding-left: 18px; margin-bottom: 12px; }
+.pkg li { margin-bottom: 4px; }
+
+.pkg-meta {
+  font-family: system-ui, sans-serif;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.pkg-refund {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.pkg-actions {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.pkg-pay {
+  display: inline-block;
+  background: var(--nav-bg);
+  color: var(--accent-light);
+  font-family: system-ui, sans-serif;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+}
+
+.svc .pkg-pay { color: var(--accent-light); }
+.pkg-pay:hover { background: var(--nav-bg-hover); }
+
+.pkg-quote-only {
+  font-family: system-ui, sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.pkg-sample {
+  font-family: system-ui, sans-serif;
+  font-size: 0.9rem;
+}
+
+/* ---------- Booked banner ---------- */
+.booked {
+  background: var(--featured-bg);
+  border: 1px solid var(--featured-border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-family: system-ui, sans-serif;
+  font-size: 0.95rem;
+}
+
+/* ---------- How it works ---------- */
+.steps {
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+}
+
+/* ---------- Quote form ---------- */
+.quote {
+  background: var(--featured-bg);
+  border-top: 1px solid var(--featured-border);
+  border-bottom: 1px solid var(--featured-border);
+}
+
+.quote iframe {
+  width: 100%;
+  min-height: 520px;
+  border: 0;
+}
+
+.quote-fallback {
+  font-family: system-ui, sans-serif;
+}
+
+/* ---------- FAQ ---------- */
+.faq details {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+
+.faq summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.faq details p { margin: 8px 0 0; }
+
+/* ---------- Hub cards ---------- */
+.svc-cards {
+  display: grid;
+  gap: 16px;
+}
+
+.svc-card {
+  display: block;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.svc .svc-card { color: var(--text); }
+.svc-card:hover { border-color: var(--accent); }
+.svc-card h3 { margin-bottom: 4px; }
+
+.svc-card-from {
+  font-family: system-ui, sans-serif;
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
+/* ---------- Video ---------- */
+.svc-video video {
+  width: 100%;
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ---------- Sample report ---------- */
+.sample-note {
+  background: var(--featured-bg);
+  border: 1px dashed var(--featured-border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-family: system-ui, sans-serif;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
