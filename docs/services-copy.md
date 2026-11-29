@@ -20,10 +20,12 @@ Allan Bate · Edmonton, Canada · 20 years in software and IT · [LinkedIn](<Lin
 2. **Tell me about the job** on a short form. No passwords on the form.
 3. **I reply in writing within one business day**, set up access with you, and start. Updates come by email.
 
+You're buying from Shoogar Soft Inc., my company in Edmonton.
+
 ### Quote form intro and promise
 
 **Bigger job, or something not listed?**
-Tell me what you need. You'll get a fixed price in writing within one business day. No call needed.
+Tell me what you need. You'll get a fixed price in writing, or a question if I need to know more, within one business day. No call needed.
 
 ### Booked line (page level, shown when paid starts are paused)
 
@@ -42,8 +44,11 @@ Full refund if I can't start within 2 business days of your form and access, or 
 **How do you get into my systems?**
 You stay in control. Depending on the job, you invite me to your code repository, make me a temporary account, or start a remote session yourself (Quick Assist is built into Windows; on a Mac, we use a screen-share tool you're comfortable with). Take my access away when the job's done. Never send passwords by form or email.
 
+**Do you use AI tools on my code or files?**
+Yes, as working tools, and parts of your code or files may pass through them. Say on the form if you'd rather they didn't. Details are in the [service terms](/services/terms/).
+
 **What time zone are you in?**
-I'm working on UTC+8 for the next few months. In summer that's 3 hours behind Sydney and 5 behind Auckland, so I share most of your day in Australia and your afternoon in New Zealand. In North America, send it at the end of your day and the answer is often there by morning.
+I'm based in Edmonton and working from the Philippines (UTC+8) for the next few months. In summer that's 3 hours behind Sydney and 5 behind Auckland, so I share most of your day in Australia and your afternoon in New Zealand. In North America, send it at the end of your day and the answer is often there by morning.
 
 **What if it can't be fixed?**
 *(Per page; see each service page below.)*
@@ -55,7 +60,7 @@ If I can't start within 2 business days of your form and access, or I decide the
 Stripe emails you a receipt as soon as you pay. Quoted jobs are billed through Stripe too, so you get a receipt for those as well.
 
 **What about tax, ABN or GST numbers?**
-Prices are in US dollars and don't include tax. If you're a business in Australia or New Zealand, add your ABN or NZ GST number on the form after you pay.
+Prices are in US dollars and don't include tax. No sales tax is added at the moment. If you're a business in Australia or New Zealand, add your ABN or NZ GST number on the form after you pay.
 
 ---
 
@@ -99,18 +104,20 @@ Then: trust strip, how it works, quote form, FAQ.
 
 ### Packages
 
+For businesses and sole traders. Prices are in US dollars and don't include tax.
+
 **Automation plan for one task · $249**
-- You get: a written plan for one routine task. The steps, which parts AI does, the checks that catch its mistakes, what it costs to run each month, and a fixed price to build it. The $249 comes off the build if you go ahead.
+- You get: a written plan for one routine task. The steps, which parts AI does, the checks that catch its mistakes, what it costs to run each month, and a fixed price to build it. The $249 comes off the build if you go ahead within 60 days.
 - Not included: building it, or any change to your systems.
 - Ready in: 3 business days after your form.
-- Refund: Full refund if I can't start within 2 business days, or I decide it isn't a fit before I start.
+- Refund: Full refund if I can't start within 2 business days of your form and access, or I decide it isn't a fit before I start.
 
 **Test it on 10 of your real samples · $390**
-- You get: one workflow run on 10 of your real samples, like invoices or emails, with the checks switched on. Then a short report: what came out right, what got flagged, and a fixed price to build it. The $390 comes off the build if you go ahead.
+- You get: one workflow run on 10 of your real samples, like invoices or emails, with the checks switched on. Then a short report: what came out right, what got flagged, and a fixed price to build it. The $390 comes off the build if you go ahead within 60 days.
 - Not included: a finished system, or connecting it to your software.
 - Good to know: to run the test, your samples go through an AI service (OpenAI or Anthropic). Send samples you're comfortable sharing that way, or blank out anything sensitive.
 - Ready in: 5 business days after your samples arrive.
-- Refund: Full refund if I can't start within 2 business days, or I decide it isn't a fit before I start.
+- Refund: Full refund if I can't start within 2 business days of your form and access, or I decide it isn't a fit before I start.
 
 **Full builds:** get a quote below.
 
@@ -138,8 +145,10 @@ See a sample plan (for a made-up business) →
 
 ### Packages
 
+For businesses and sole traders. Prices are in US dollars and don't include tax.
+
 **Find the bug · $149**
-- You get: the cause found and explained in plain words, a written fix plan, and a fixed price for the fix with the $149 taken off.
+- You get: the cause found and explained in plain words, a written fix plan, and a fixed price for the fix with the $149 taken off if you go ahead within 60 days.
 - Not included: the fix itself. That's a separate fixed price you can say yes or no to.
 - Ready in: 2 business days after I have access.
 - Refund: Full refund if I can't find the cause.
@@ -148,7 +157,7 @@ See a sample plan (for a made-up business) →
 - You get: a small app (one service, about 20 dependencies or fewer) moved up one long-term support release of Node.js: 20 to 22, 22 to 24, or 24 to 26. Packages updated only where the upgrade needs it. Tested and redeployed.
 - Not included: apps on Node.js 18 or older, apps with native add-ons, or new features. Those get a quote.
 - Ready in: 3 business days after I have access.
-- Refund: Full refund if I can't start within 2 business days, or I decide it isn't a fit before I start. If the upgrade can't be finished as described, you get back the part I didn't do.
+- Refund: Full refund if I can't start within 2 business days of your form and access, or I decide it isn't a fit before I start. If the upgrade can't be finished as described, you get back the part I didn't do.
 
 **The fix, or a bigger job:** after a diagnosis I send you a fixed-price payment link for the fix, minus the $149. For anything else, get a quote below.
 
@@ -178,6 +187,8 @@ See a sample diagnosis (for a made-up business) →
 
 ### Packages
 
+For businesses and sole traders. Prices are in US dollars and don't include tax.
+
 **Fix one problem · $99**
 - You get: up to an hour of remote help on one problem. A user account, the VPN, the network, a PC that won't behave.
 - Not included: a second problem, on-site visits, or buying hardware.
@@ -188,7 +199,7 @@ See a sample diagnosis (for a made-up business) →
 - You get: a remote review for offices up to 15 users. Accounts and passwords, backups, network and Wi-Fi, VPN, and basic security. A written report with the most urgent fixes first.
 - Not included: making the fixes (I can quote them), on-site work, or offices over 15 users.
 - Ready in: 5 business days after your form and access.
-- Refund: Full refund if I can't start within 2 business days, or I decide it isn't a fit before I start.
+- Refund: Full refund if I can't start within 2 business days of your form and access, or I decide it isn't a fit before I start.
 
 **Bigger job, or regular help:** get a quote below.
 
@@ -239,7 +250,7 @@ Neutral voice to match the rest of the homepage.
 
 ## Service terms: plain draft for the legal review
 
-**DRAFT for `counsel`. Not legal text yet.** Items marked [COUNSEL] go beyond the approved design and need a decision.
+**SUPERSEDED.** The published terms are `services/terms/index.html`, from the counsel text in `docs/services-terms.md`. The draft below is kept only as history; do not copy from it.
 
 **Who you're buying from**
 Shoogar Soft Inc., a company in Alberta, Canada. The work is done by Allan Bate. [COUNSEL: the contact email is footer-only on /services/ pages under the build rules; decide whether seller identification needs it in the terms body too.]
