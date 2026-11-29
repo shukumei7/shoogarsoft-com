@@ -16,38 +16,61 @@
     return known.indexOf(pkg) >= 0 ? pkg : '';
   }
 
-  function embedUrl(box) {
+  // The form's hidden-field values: service on the quote form, package on intake.
+  function formParams(box) {
     var kind = box.getAttribute('data-tally');
-    var params = new URLSearchParams({
-      alignLeft: '1', hideTitle: '1', transparentBackground: '1', dynamicHeight: '1'
-    });
+    var params = new URLSearchParams();
     if (kind === 'quote') params.set('service', box.getAttribute('data-service') || '');
     if (kind === 'intake') {
       var pkg = intakePackage();
       if (pkg) params.set('package', pkg);
     }
-    return 'https://tally.so/embed/' + FORMS[kind] + '?' + params.toString();
+    return params;
+  }
+
+  function embedUrl(box) {
+    var params = formParams(box);
+    ['alignLeft', 'hideTitle', 'transparentBackground', 'dynamicHeight'].forEach(function (k) {
+      params.set(k, '1');
+    });
+    return 'https://tally.so/embed/' + FORMS[box.getAttribute('data-tally')] + '?' + params.toString();
+  }
+
+  function setSrcDirectly() {
+    document.querySelectorAll('iframe[data-tally-src]').forEach(function (f) {
+      if (!f.src) f.src = f.getAttribute('data-tally-src');
+    });
   }
 
   function mount() {
     var boxes = document.querySelectorAll('[data-tally]');
     if (!boxes.length) return;
     boxes.forEach(function (box) {
-      if (!FORMS[box.getAttribute('data-tally')]) return;
+      var kind = box.getAttribute('data-tally');
+      if (!FORMS[kind]) return;
       var frame = document.createElement('iframe');
       frame.setAttribute('data-tally-src', embedUrl(box));
       frame.setAttribute('loading', 'lazy');
-      frame.setAttribute('title', box.getAttribute('data-tally') === 'quote' ? 'Ask for a quote' : 'Tell me about the job');
-      box.replaceChildren(frame);
+      frame.setAttribute('title', kind === 'quote' ? 'Ask for a quote' : 'Tell me about the job');
+      box.insertBefore(frame, box.firstChild);
+      // Keep the plain link under the form: if tally.so is blocked (privacy
+      // extension, office filter) the frame stays empty and this is the way in.
+      var link = box.querySelector('.quote-fallback a');
+      if (link) {
+        var qs = formParams(box).toString();
+        link.href = 'https://tally.so/r/' + FORMS[kind] + (qs ? '?' + qs : '');
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = 'Form not showing? Open it in a new tab';
+      }
     });
     var script = document.createElement('script');
     script.src = 'https://tally.so/widgets/embed.js';
-    script.onload = function () { window.Tally.loadEmbeds(); };
-    script.onerror = function () {
-      document.querySelectorAll('iframe[data-tally-src]').forEach(function (f) {
-        f.src = f.getAttribute('data-tally-src');
-      });
+    script.onload = function () {
+      if (window.Tally && typeof window.Tally.loadEmbeds === 'function') window.Tally.loadEmbeds();
+      else setSrcDirectly();
     };
+    script.onerror = setSrcDirectly;
     document.body.appendChild(script);
   }
 

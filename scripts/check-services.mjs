@@ -90,6 +90,22 @@ for (const file of htmlFiles(SERVICES)) {
     fail('termsLinked', rel);
   }
 
+  // consentNearPay (final review, Critical): every card with a Pay button says,
+  // next to the button, that paying means agreeing to the service terms.
+  for (const block of html.match(/<div class="pkg-actions">[\s\S]*?<\/div>/g) || []) {
+    if (/data-pkg="/.test(block) && !/href="\/services\/terms\/"/.test(block)) {
+      fail('consentNearPay', `${rel}: ${block.match(/data-pkg="([^"]*)"/)[1]}`);
+    }
+  }
+
+  // pricingLineBeforeCards (copy doc Packages sections; counsel change #7): the
+  // tax and business-only line comes before the first card, so a phone visitor
+  // reads it before the first Pay button.
+  if (page && PAGE_PACKAGES[page]) {
+    const line = html.indexOf('For businesses and sole traders');
+    if (line < 0 || line > html.indexOf('class="pkg-grid"')) fail('pricingLineBeforeCards', rel);
+  }
+
   // analytics (every page)
   if (!/<script[^>]*data-domain="shoogarsoft\.com"[^>]*plausible\.shoogarsoft\.com/.test(html)) {
     fail('analytics', `${rel} has no Plausible tag`);

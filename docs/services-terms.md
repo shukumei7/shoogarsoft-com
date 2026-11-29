@@ -8,7 +8,7 @@ Last updated: 29 November 2026
 
 These terms cover the fixed-price packages and quoted jobs on the
 services pages. When you pay, you agree to them. Your job stays on the
-version linked at checkout on the day you paid.
+version published here on the day you paid.
 
 WHO YOU'RE BUYING FROM
 Shoogar Soft Inc., a company incorporated in Alberta, Canada, based in

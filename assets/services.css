@@ -130,6 +130,14 @@
   color: var(--text-secondary);
 }
 
+.pkg-consent {
+  flex-basis: 100%;
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
 .pkg-sample {
   font-family: system-ui, sans-serif;
   font-size: 0.9rem;
