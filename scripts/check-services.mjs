@@ -106,6 +106,12 @@ for (const file of htmlFiles(SERVICES)) {
     if (line < 0 || line > html.indexOf('class="pkg-grid"')) fail('pricingLineBeforeCards', rel);
   }
 
+  // itRemoteOnly (Allan, 2026-11-29: no on-site IT work): the IT page says so
+  // plainly and never offers on-site work as an extra.
+  if (page === 'it-support' && (!/can't come to your office/.test(html) || /on-site/i.test(text))) {
+    fail('itRemoteOnly', rel);
+  }
+
   // analytics (every page)
   if (!/<script[^>]*data-domain="shoogarsoft\.com"[^>]*plausible\.shoogarsoft\.com/.test(html)) {
     fail('analytics', `${rel} has no Plausible tag`);

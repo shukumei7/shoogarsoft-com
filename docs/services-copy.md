@@ -175,7 +175,9 @@ See a sample diagnosis (for a made-up business) →
 
 **Headline:** No IT person on staff? Bring the problem to me.
 
-**One line:** Remote fixes and check-ups for small offices, at a fixed price you see before you pay.
+**One line:** Remote fixes and check-ups for small offices, at a fixed price you see before you pay. Everything is done remotely; I can't come to your office.
+
+(Quote section on this page adds: "Remote work only." Allan, 2026-11-29: no on-site IT work.)
 
 *Alternate headline (trade-off: their words from the forums, a little blunter):* Tired of asking friends and family to fix the office IT?
 
@@ -191,13 +193,13 @@ For businesses and sole traders. Prices are in US dollars and don't include tax.
 
 **Fix one problem · $99**
 - You get: up to an hour of remote help on one problem. A user account, the VPN, the network, a PC that won't behave.
-- Not included: a second problem, on-site visits, or buying hardware.
+- Not included: a second problem, office visits, or buying hardware.
 - Ready in: a session within 2 business days. I email you a few times to pick from.
 - Refund: Not fixed, and no written next steps? Full refund.
 
 **Office IT check-up · $349**
 - You get: a remote review for offices up to 15 users. Accounts and passwords, backups, network and Wi-Fi, VPN, and basic security. A written report with the most urgent fixes first.
-- Not included: making the fixes (I can quote them), on-site work, or offices over 15 users.
+- Not included: making the fixes (I can quote them), office visits, or offices over 15 users.
 - Ready in: 5 business days after your form and access.
 - Refund: Full refund if I can't start within 2 business days of your form and access, or I decide it isn't a fit before I start.
 
