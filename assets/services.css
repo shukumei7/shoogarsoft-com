@@ -157,6 +157,9 @@
 }
 
 /* ---------- How it works ---------- */
+.pkg-grid + p,
+.steps + p { margin-top: 16px; }
+
 .steps {
   padding-left: 22px;
   display: grid;

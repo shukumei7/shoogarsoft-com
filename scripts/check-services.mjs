@@ -119,6 +119,10 @@ for (const file of htmlFiles(SERVICES)) {
   if (page === 'nodejs-fixes' && !/staging copy/.test(html)) fail('aiDoable', `${rel}: upgrade card has no tests-or-staging line`);
   if (/\$99(?!\d)/.test(text)) fail('aiDoable', `${rel}: still mentions the $99 package`);
 
+  // noPlaceholderVideo (2026-11-29): the Scourr promo was standing in for the
+  // unrecorded walkthrough and read as an ad for an unrelated product.
+  if (/scourr-showcase/.test(html)) fail('noPlaceholderVideo', rel);
+
   // analytics (every page)
   if (!/<script[^>]*data-domain="shoogarsoft\.com"[^>]*plausible\.shoogarsoft\.com/.test(html)) {
     fail('analytics', `${rel} has no Plausible tag`);
