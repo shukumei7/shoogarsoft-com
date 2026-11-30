@@ -15,7 +15,8 @@ const PAGES = ['', 'ai-automation', 'nodejs-fixes', 'it-support', 'terms', 'than
 const PAGE_PACKAGES = {
   'ai-automation': ['ai-plan', 'ai-feasibility'],
   'nodejs-fixes': ['node-diagnosis', 'node-upgrade'],
-  'it-support': ['it-fix', 'it-checkup'],
+  // it-fix ($99 live session) removed 2026-11-29: Allan, only offer work the AI can mostly do.
+  'it-support': ['it-checkup'],
 };
 const ALL_IDS = Object.values(PAGE_PACKAGES).flat();
 // Plan, Global Constraints: never-claim list and agency-voice words.
@@ -111,6 +112,12 @@ for (const file of htmlFiles(SERVICES)) {
   if (page === 'it-support' && (!/can't come to your office/.test(html) || /on-site/i.test(text))) {
     fail('itRemoteOnly', rel);
   }
+
+  // aiDoable (Allan, 2026-11-29): the check-up needs no live session, and the
+  // upgrade card asks for tests or a staging copy so it doesn't become manual QA.
+  if (page === 'it-support' && !/read-only check/.test(html)) fail('aiDoable', `${rel}: check-up still needs a session`);
+  if (page === 'nodejs-fixes' && !/staging copy/.test(html)) fail('aiDoable', `${rel}: upgrade card has no tests-or-staging line`);
+  if (/\$99(?!\d)/.test(text)) fail('aiDoable', `${rel}: still mentions the $99 package`);
 
   // analytics (every page)
   if (!/<script[^>]*data-domain="shoogarsoft\.com"[^>]*plausible\.shoogarsoft\.com/.test(html)) {

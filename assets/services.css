@@ -61,6 +61,9 @@
   .pkg-grid { grid-template-columns: 1fr 1fr; }
 }
 
+/* A page with one package: the card takes the full row. */
+.pkg-grid > .pkg:only-child { grid-column: 1 / -1; }
+
 .pkg {
   display: flex;
   flex-direction: column;

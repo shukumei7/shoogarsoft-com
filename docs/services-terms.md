@@ -80,8 +80,6 @@ You get everything you paid back if:
 - Bug diagnosis ($149): I can't find the cause. A cause counts as
   found when my report shows the evidence for it, such as the log
   entry, the line of code, or a way to repeat the bug.
-- Fix one problem ($99): the problem isn't fixed and you don't get
-  written next steps.
 
 For other fixed work that can't be delivered as described, you get
 back a fair share of the price for the part that wasn't finished, and

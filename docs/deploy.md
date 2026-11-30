@@ -84,8 +84,9 @@ The `/services/` pages read each package's Stripe Payment Link from `services/li
 | `ai-feasibility` | 390 | https://buy.stripe.com/7sY3cnboc1R5bkIeehbbG04 |
 | `node-diagnosis` | 149 | https://buy.stripe.com/aFafZ93VK7bp1K8eehbbG05 |
 | `node-upgrade` | 290 | https://buy.stripe.com/5kQ3cn8c08ft1K80nrbbG06 |
-| `it-fix` | 99 | https://buy.stripe.com/00wdR177W7bp88wgmpbbG07 |
 | `it-checkup` | 349 | https://buy.stripe.com/aFadR14ZO67l60oc69bbG08 |
+
+The $99 "Fix one IT problem" link (`plink_1UhGFl0dRHQ5D5MswTGDR0lG`) was deactivated on 2026-11-29 and its card removed: only packages the AI can mostly do stay on the pages.
 
 Each link collects the buyer's name and business name (required), collects no tax, and redirects after payment to `https://shoogarsoft.com/services/thanks/?pkg=<id>`, where the intake form picks up the package.
 

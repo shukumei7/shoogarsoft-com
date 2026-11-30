@@ -8,7 +8,6 @@ window.SERVICE_LINKS = {
   "ai-feasibility": "https://buy.stripe.com/7sY3cnboc1R5bkIeehbbG04",
   "node-diagnosis": "https://buy.stripe.com/aFafZ93VK7bp1K8eehbbG05",
   "node-upgrade": "https://buy.stripe.com/5kQ3cn8c08ft1K80nrbbG06",
-  "it-fix": "https://buy.stripe.com/00wdR177W7bp88wgmpbbG07",
   "it-checkup": "https://buy.stripe.com/aFadR14ZO67l60oc69bbG08"
 };
 

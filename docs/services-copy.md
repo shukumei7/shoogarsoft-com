@@ -82,7 +82,7 @@ Prices are in US dollars and don't include tax. No sales tax is added at the mom
   From $149 →
 - **Small-office IT**
   Remote help when there's no IT person on staff.
-  From $99 →
+  From $349 →
 
 Then: trust strip, how it works, quote form, FAQ.
 
@@ -156,14 +156,19 @@ For businesses and sole traders. Prices are in US dollars and don't include tax.
 **Node.js upgrade, one step · $290 per app**
 - You get: a small app (one service, about 20 dependencies or fewer) moved up one long-term support release of Node.js: 20 to 22, 22 to 24, or 24 to 26. Packages updated only where the upgrade needs it. Tested and redeployed.
 - Not included: apps on Node.js 18 or older, apps with native add-ons, or new features. Those get a quote.
+- Needs: automated tests or a staging copy I can check the upgrade on. No tests and no staging copy? Ask for a quote.
 - Ready in: 3 business days after I have access.
 - Refund: Full refund if I can't start within 2 business days of your form and access, or I decide it isn't a fit before I start. If the upgrade can't be finished as described, you get back the part I didn't do.
 
 **The fix, or a bigger job:** after a diagnosis I send you a fixed-price payment link for the fix, minus the $149. For anything else, get a quote below.
 
-### What if it can't be fixed? (page FAQ)
+### IT page FAQ changes (2026-11-29, no-session check-up)
 
-If I can't find the cause, you get a full refund. If I find it but the fix isn't worth it, the plan says so and you don't pay anything more.
+**Do you need access to my systems?** Not for the check-up. You run the check yourself and email me what it saves. For a bigger quoted job, you start a remote session yourself (Quick Assist is built into Windows) and can end it at any time. Never send passwords by form or email.
+
+**What does the check do?** It only reads. It looks at Windows updates, antivirus, disk encryption, who has admin rights, installed software and disk space, then saves a file. It changes nothing and sends nothing; you look the file over and email it to me. You can read the check itself before you run it.
+
+How it works, step 3 on the IT page: **I reply in writing within one business day** with the check to run and the screenshots I need. Updates come by email.
 
 ### Sample report link text
 
@@ -191,17 +196,11 @@ See a sample diagnosis (for a made-up business) →
 
 For businesses and sole traders. Prices are in US dollars and don't include tax.
 
-**Fix one problem · $99**
-- You get: up to an hour of remote help on one problem. A user account, the VPN, the network, a PC that won't behave.
-- Not included: a second problem, office visits, or buying hardware.
-- Ready in: a session within 2 business days. I email you a few times to pick from.
-- Refund: Not fixed, and no written next steps? Full refund.
-
 **Office IT check-up · $349**
-- You get: a remote review for offices up to 15 users. Accounts and passwords, backups, network and Wi-Fi, VPN, and basic security. A written report with the most urgent fixes first.
-- Not included: making the fixes (I can quote them), office visits, or offices over 15 users.
-- Ready in: 5 business days after your form and access.
-- Refund: Full refund if I can't start within 2 business days of your form and access, or I decide it isn't a fit before I start.
+- You get: a review for offices up to 15 users, with no call or remote session. You run a read-only check I send you and add a few screenshots. I look at accounts and passwords, backups, network and Wi-Fi, VPN, and basic security, then send a written report with the most urgent fixes first.
+- Not included: making the fixes (I can quote them), office visits, offices over 15 users, or offices with no Windows PCs.
+- Ready in: 5 business days after I have your check results and screenshots.
+- Refund: Full refund if I can't start within 2 business days of getting your results, or I decide it isn't a fit before I start.
 
 **Bigger job, or regular help:** get a quote below.
 
@@ -281,7 +280,6 @@ All reports, plans, quotes and updates are delivered in writing, by email.
 **Refunds**
 - Full refund if I can't start within 2 business days of receiving your form and access, or if I decide the job isn't a fit before I start.
 - Bug diagnosis ($149): full refund if I can't find the cause.
-- Fix one problem ($99): full refund if the problem isn't fixed and you don't get written next steps.
 - Other fixed-scope work: if it can't be delivered as described, you get back the part that wasn't finished.
 
 **Placeholders for counsel**
