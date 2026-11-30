@@ -69,3 +69,27 @@ assets/
   style.css     — Shared stylesheet
   shoogar-logo.png — Pixel art logo (from victoria/godot/assets/)
 ```
+
+## Services: pay buttons on/off
+
+The `/services/` pages read each package's Stripe Payment Link from `services/links.js`. A package with a link shows **Pay and start**; a package with an empty link hides the button and shows its quote-only line instead.
+
+- **Pause paid starts for a package** (booked up, travelling): set its value in `services/links.js` to `""`, commit, push, and deploy. Deactivating the link in Stripe alone is not enough: the button stays on the page and opens Stripe's "link inactive" page.
+- **Resume:** put the link back (the six links are listed below and in Stripe under Payment links), commit, push, deploy.
+- **Pause everything:** blank all six. The pages still take quotes.
+
+| Package | Price (USD) | Payment Link |
+|---------|-------------|--------------|
+| `ai-plan` | 249 | https://buy.stripe.com/5kQcMX3VK1R54Wk0nrbbG03 |
+| `ai-feasibility` | 390 | https://buy.stripe.com/7sY3cnboc1R5bkIeehbbG04 |
+| `node-diagnosis` | 149 | https://buy.stripe.com/aFafZ93VK7bp1K8eehbbG05 |
+| `node-upgrade` | 290 | https://buy.stripe.com/5kQ3cn8c08ft1K80nrbbG06 |
+| `it-checkup` | 349 | https://buy.stripe.com/aFadR14ZO67l60oc69bbG08 |
+
+The $99 "Fix one IT problem" link (`plink_1UhGFl0dRHQ5D5MswTGDR0lG`) was deactivated on 2026-11-29 and its card removed: only packages the AI can mostly do stay on the pages.
+
+Each link collects the buyer's name and business name (required), collects no tax, and redirects after payment to `https://shoogarsoft.com/services/thanks/?pkg=<id>`, where the intake form picks up the package.
+
+Forms (Tally, account `corporate@shoogarsoft.com`, notifications to the same address): quote form `0VOzlP` (hidden field `service`), intake form `GelagO` (hidden field `package`). Embeds are wired in `services/tally.js`. Analytics: Plausible site `shoogarsoft.com` with goals "Outbound Link: Click" and "Quote submitted".
+
+Run `node scripts/check-services.mjs` before every deploy.

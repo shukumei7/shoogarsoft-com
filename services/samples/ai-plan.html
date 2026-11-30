@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sample automation plan | Shoogar Soft</title>
+  <meta name="description" content="A sample automation plan for a made-up business: matching supplier invoices to purchase orders.">
+  <link rel="canonical" href="https://shoogarsoft.com/services/samples/ai-plan">
+  <link rel="icon" type="image/png" href="/assets/shoogar-logo.png">
+  <link rel="stylesheet" href="/assets/style.css?v=2">
+  <link rel="stylesheet" href="/assets/services.css?v=3">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sample automation plan | Shoogar Soft">
+  <meta property="og:description" content="A sample automation plan for a made-up business: matching supplier invoices to purchase orders.">
+  <meta property="og:url" content="https://shoogarsoft.com/services/samples/ai-plan">
+  <meta property="og:image" content="https://shoogarsoft.com/assets/shoogar-logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Sample automation plan | Shoogar Soft">
+  <meta name="twitter:description" content="A sample automation plan for a made-up business: matching supplier invoices to purchase orders.">
+  <meta name="twitter:image" content="https://shoogarsoft.com/assets/shoogar-logo.png">
+
+  <script defer data-domain="shoogarsoft.com" src="https://plausible.shoogarsoft.com/js/script.outbound-links.js"></script>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="/">
+    <img src="/assets/shoogar-logo.png" alt="Shoogar Soft logo">
+    Shoogar Soft
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="/services/">Services</a></li>
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/#about">About</a></li>
+  </ul>
+  <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main>
+  <section class="svc sample">
+    <p class="sample-note">This is a sample for a made-up business. <a href="/services/ai-automation/">← Back to AI automation</a></p>
+    <h1>Sample report for a made-up business</h1>
+    <p><strong>Business:</strong> Tidewater Plumbing Supply (made up), 6 staff.<br>
+    <strong>Task chosen:</strong> matching supplier invoices to purchase orders.</p>
+
+    <h2>What happens today</h2>
+    <p>About 180 supplier invoices arrive each month as PDF attachments. One person opens each one, finds the matching purchase order in the accounting software, checks the quantities and prices, and flags anything that doesn't match. It takes roughly 2 days a month.</p>
+
+    <h2>The plan, step by step</h2>
+    <ol>
+      <li>A script collects invoice PDFs from the accounts inbox every hour.</li>
+      <li>AI reads each invoice and pulls out the supplier, invoice number, line items, quantities and prices.</li>
+      <li>A script, not AI, looks up the matching purchase order and compares the numbers.</li>
+      <li>Invoices that match exactly are marked "ready to pay" in a shared spreadsheet.</li>
+      <li>Anything else goes to a "check this" list with the reason, for example "price on line 3 is higher than the order".</li>
+    </ol>
+
+    <h2>What AI does, and what it doesn't</h2>
+    <p>AI only reads the invoices. All matching and every money decision is done by plain code or by a person. Nothing is paid automatically.</p>
+
+    <h2>The checks that catch mistakes</h2>
+    <ul>
+      <li>The line items AI reads must add up to the invoice total. If they don't, the invoice goes to a person.</li>
+      <li>Every invoice number is checked against ones already seen, so duplicates are caught.</li>
+      <li>For the first month, a person checks 1 in 10 "ready to pay" invoices by hand.</li>
+    </ul>
+
+    <h2>What it costs to run</h2>
+    <p>About $12 a month in AI usage at this volume, plus about $8 a month for hosting.</p>
+
+    <h2>What could go wrong</h2>
+    <p>Handwritten or badly scanned invoices will often fail the totals check. They'll land on the "check this" list, so expect a few each month.</p>
+
+    <h2>Fixed price to build</h2>
+    <p>$1,450, including two weeks of fixes after it goes live. Your $249 comes off, so you'd pay $1,201.</p>
+
+    <h2>Next step</h2>
+    <p>Reply "go ahead" and I'll send a payment link for the build.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© <span id="copy-year"></span> Shoogar Soft Inc.</span>
+    <div class="footer-links">
+      <a href="mailto:corporate@shoogarsoft.com">corporate@shoogarsoft.com</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/services/terms/">Service terms</a>
+    </div>
+  </div>
+</footer>
+
+<script>document.getElementById('copy-year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
