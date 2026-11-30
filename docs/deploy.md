@@ -26,6 +26,8 @@ wrangler pages deploy . --project-name shoogarsoft-com --commit-dirty=true
 
 This uploads all files in the directory and deploys to production immediately. No build step.
 
+**Git-ignored files are uploaded too.** Wrangler doesn't read `.gitignore`, so scratch folders such as `.superpowers/` go live (a plan ledger was served at `/.superpowers/sdd/...` on 2026-11-29 until it was deleted and the site redeployed). Remove scratch output before deploying.
+
 **Deploy only from a clean tree where `HEAD == origin/main`.** `--commit-dirty=true` uploads whatever is on disk, including uncommitted edits and unpushed commits, so a deploy from a drifted tree silently replaces the live pages with stale or unreviewed ones (this happened on 2026-10: the live Velocity privacy page was reverted to an older version). Check first:
 
 ```bash
